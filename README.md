@@ -4,9 +4,10 @@
 
 <h3>High-Resolution Multimodal Remote Sensing Image Registration Benchmark</h3>
 
-[Heng Yan](https://scholar.google.ch/citations?user=XOk4Cf0AAAAJ&hl=zh-CN&oi=ao)<sup>a</sup>
+[Heng Yan](https://scholar.google.ch/citations?user=XOk4Cf0AAAAJ&hl=zh-CN&oi=ao)<sup>a, b</sup>
 
-<!-- <sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University -->
+<sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University
+<sup>b</sup> Faculty of Geomatics, Lanzhou Jiaotong University
 
 <p align="center">
   <a href="https://doi.org/10.1109/TGRS.2026.3760521"><img src="https://img.shields.io/badge/IEEE_TGRS_2026-10.1109%2FTGRS.2026.3760521-00629B?style=flat-square&logo=ieee&logoColor=white" alt="IEEE TGRS 2026"></a>
@@ -61,10 +62,8 @@
 
 ## 🖼️ Multimodal Sample Gallery
 
-Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR** (sliding **left** reveals *Modality 1 / Optical*, sliding **right** reveals *Modality 2 / Target*):
+Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR**:
 
-> [!TIP]
-> 🖱️ **Interactive Mouse-Draggable Slider**: GitHub Markdown displays smooth auto-sliding previews below. Click the badge or any sample pair to open the **[Interactive Drag-Slider Web Gallery](https://vision-heng.github.io/HMRSIR_Dataset/)** and freely drag the circular **`↔`** handle with your mouse!
 
 ### 1. Optical–Optical
 <p align="center">
