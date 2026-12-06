@@ -29,7 +29,7 @@
 * 🌐 **Five Representative Cross-Modal Scenarios**: Systematically covers **`Optical–Optical`** (multi-temporal), **`Optical–SAR`**, **`Optical–TIR`**, **`Optical–LiDAR`**, and **`Optical–Map`** image registration tasks, capturing severe nonlinear radiometric differences (NRD), speckle noise, elevation/structural disparities, and temporal land-cover changes.
 * 🎯 **High Spatial Resolution & Large Scale**: Comprises **`25,912`** pre-aligned high-resolution patch pairs spanning fine-grained spatial resolutions (`0.3 m`, `0.5 m`, `1.0 m`, and drone-borne imagery) across diverse urban, port, industrial, residential, and vegetated scenes in New Zealand, the Netherlands, and Germany.
 * 📐 **Strict Non-Overlapping `8:1:1` Spatial Partition**: Partitioned spatially by geographic regions or building blocks into **`20,474`** training, **`2,582`** validation, and **`2,856`** test pairs (`8:1:1` ratio), preventing spatial data leakage and enabling rigorous out-of-region evaluation.
-* 💎 **Broad Downstream Generalizability**: Serves as a unified benchmark for **multimodal remote sensing image registration**, **cross-modal keypoint/feature matching**, **self-supervised modality correlation learning**, and **multimodal image fusion**.
+* 💎 **Broad Downstream Generalizability**: Serves as a unified benchmark for **multimodal remote sensing image registration**, **cross-modal feature matching**, and **multimodal image fusion**.
 
 <p align="center">
   <img src="./figure/overall.png" alt="Overview of HMRSIR Benchmark Dataset" width="98%">
