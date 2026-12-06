@@ -6,7 +6,7 @@
 
 [Heng Yan](https://scholar.google.ch/citations?user=XOk4Cf0AAAAJ&hl=zh-CN&oi=ao)<sup>a, b</sup>
 
-<sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University
+<sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University<br>
 <sup>b</sup> Faculty of Geomatics, Lanzhou Jiaotong University
 
 <p align="center">
