@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HMRSIR-V2 Interactive Multimodal Comparison Gallery</title>
+  <title>HMRSIR Dataset — Interactive Multimodal Benchmark</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -11,78 +11,147 @@
       --border: #e2e8f0;
       --text: #0f172a;
       --muted: #475569;
+      --primary: #00629B;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: "Times New Roman", Times, Georgia, serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 64px;
+      line-height: 1.6;
+      padding-bottom: 72px;
     }
-    header {
-      background: #ffffff;
+    a { color: #2563eb; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* Hero Header */
+    .hero {
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
       border-bottom: 1px solid var(--border);
-      padding: 28px 24px 20px;
+      padding: 44px 24px 32px;
       text-align: center;
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
     }
-    header h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 6px;
+    .hero h1 {
+      font-size: 2.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: #0f172a;
     }
-    header p {
-      color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 780px;
+    .hero h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: #334155;
+      max-width: 880px;
       margin: 0 auto 14px;
     }
-    .nav-pills {
+    .authors {
+      font-size: 1.12rem;
+      margin-bottom: 18px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: #ffffff;
+      color: #0f172a;
+      text-decoration: none !important;
+      transition: all 0.16s ease;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+    }
+    .btn-primary {
+      background: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .btn-download {
+      background: #2563eb;
+      color: #ffffff;
+      border-color: #2563eb;
+    }
+
+    /* Sticky Quick Jump Bar */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
     }
-    .nav-pills a {
-      text-decoration: none;
-      font-size: 0.84rem;
-      font-weight: 600;
-      padding: 6px 14px;
+    .sticky-nav a {
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 4px 13px;
       border-radius: 999px;
       border: 1.5px solid var(--border);
-      color: var(--text);
-      background: #f8fafc;
-      transition: all 0.15s ease;
+      background: #ffffff;
+      text-decoration: none !important;
     }
-    .nav-pills a:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
-    }
-    .back-repo {
-      background: #0f172a !important;
-      color: #ffffff !important;
-      border-color: #0f172a !important;
-    }
-    main {
-      max-width: 1440px;
-      margin: 28px auto 0;
+
+    .container {
+      max-width: 1380px;
+      margin: 32px auto 0;
       padding: 0 20px;
       display: flex;
       flex-direction: column;
       gap: 32px;
     }
-    .mod-section {
+    .section-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 20px 22px 24px;
+      padding: 26px 28px;
       box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
-      scroll-margin-top: 145px;
+      scroll-margin-top: 70px;
+    }
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .overall-img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      margin-top: 12px;
+    }
+
+    /* Interactive Sliders */
+    .mod-block {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #f1f5f9;
+      scroll-margin-top: 75px;
+    }
+    .mod-block:first-of-type {
+      margin-top: 8px;
+      padding-top: 4px;
+      border-top: none;
     }
     .mod-header {
       display: flex;
@@ -90,64 +159,45 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 2px solid var(--accent, #2563eb);
+      margin-bottom: 14px;
     }
-    .mod-title-group {
+    .mod-title-wrap {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-    .accent-bar {
-      width: 8px;
-      height: 28px;
+    .accent-pill {
+      width: 7px;
+      height: 24px;
       border-radius: 4px;
       background: var(--accent, #2563eb);
     }
-    .mod-title {
-      font-size: 1.2rem;
+    .mod-name {
+      font-size: 1.25rem;
       font-weight: 700;
     }
-    .mod-sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-    .stat-badge {
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 5px 12px;
+    .stat-tag {
+      font-size: 0.9rem;
+      font-weight: 700;
+      padding: 3px 12px;
       border-radius: 8px;
       border: 1.5px solid var(--accent, #2563eb);
       color: var(--accent, #2563eb);
-      background: #ffffff;
     }
     .slider-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(210px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(5, minmax(200px, 1fr));
+      gap: 14px;
     }
-    @media (max-width: 1200px) {
-      .slider-grid { grid-template-columns: repeat(3, 1fr); }
-    }
-    @media (max-width: 760px) {
-      .slider-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 500px) {
-      .slider-grid { grid-template-columns: 1fr; }
-    }
-    .slider-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
+    @media (max-width: 1180px) { .slider-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 740px) { .slider-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 480px) { .slider-grid { grid-template-columns: 1fr; } }
+
     .compare-box {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
+      border-radius: 10px;
       overflow: hidden;
       border: 1.5px solid #cbd5e1;
       user-select: none;
@@ -156,7 +206,6 @@
       touch-action: pan-y;
       background: #0f172a;
     }
-    /* Base image (Right side -> Image 1: Optical; revealed as handle moves LEFT) */
     .compare-box .img-right {
       position: absolute;
       inset: 0;
@@ -165,7 +214,6 @@
       object-fit: cover;
       pointer-events: none;
     }
-    /* Clipped overlay (Left side -> Image 2: Target Modality; revealed as handle moves RIGHT) */
     .compare-box .left-layer {
       position: absolute;
       inset: 0;
@@ -181,15 +229,14 @@
     .corner-tag {
       position: absolute;
       top: 8px;
-      padding: 3px 9px;
+      padding: 2px 9px;
       font-family: "Times New Roman", Times, serif;
-      font-size: 0.84rem;
+      font-size: 0.86rem;
       font-weight: 700;
       color: #ffffff;
       background: rgba(15, 23, 42, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       border-radius: 6px;
-      backdrop-filter: blur(4px);
       pointer-events: none;
     }
     .tag-left { left: 8px; }
@@ -201,7 +248,7 @@
       bottom: 0;
       left: 50%;
       width: 2px;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       box-shadow: 0 0 6px rgba(0, 0, 0, 0.55);
       transform: translateX(-50%);
       pointer-events: none;
@@ -214,8 +261,8 @@
       height: 38px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.97);
-      border: 2.5px solid var(--accent, #2563eb);
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      border: 2.2px solid var(--accent, #2563eb);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
       transform: translate(-50%, -50%);
       display: flex;
       align-items: center;
@@ -225,42 +272,147 @@
     }
     .compare-box:hover .handle-btn,
     .compare-box.dragging .handle-btn {
-      transform: translate(-50%, -50%) scale(1.08);
+      transform: translate(-50%, -50%) scale(1.1);
     }
     .handle-btn svg {
       width: 20px;
       height: 20px;
       fill: #0f172a;
     }
-    .pair-caption {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--muted);
+
+    /* Table & BibTeX */
+    .table-wrap { overflow-x: auto; margin-top: 10px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.98rem;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+    th { background: #f8fafc; font-weight: 700; }
+    tr:last-child td { font-weight: 700; background: #f8fafc; border-bottom: none; }
+    pre {
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 16px 18px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      margin-top: 10px;
+    }
+    .hint-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 14px;
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>🛰️ HMRSIR-V2 Interactive Multimodal Slider Gallery</h1>
-    <p>Drag the circular <strong>↔</strong> button <strong>left</strong> to reveal <em>Modality 1 (Optical)</em>, or <strong>right</strong> to reveal <em>Modality 2 (Target Modality)</em> across all 25 co-registered sample pairs (512 × 512 px).</p>
-    <div class="nav-pills">
-      <a href="#opt_opt" style="border-color:#2563eb;color:#2563eb;">Optical–Optical</a>
-      <a href="#opt_sar" style="border-color:#0d9488;color:#0d9488;">Optical–SAR</a>
-      <a href="#opt_tir" style="border-color:#dc2626;color:#dc2626;">Optical–TIR</a>
-      <a href="#opt_lidar" style="border-color:#059669;color:#059669;">Optical–LiDAR</a>
-      <a href="#opt_map" style="border-color:#7c3aed;color:#7c3aed;">Optical–Map</a>
-      <a href="https://github.com/vision-heng/HMRSIR_Dataset" class="back-repo">← Back to GitHub Repo</a>
+  <div class="hero">
+    <h1>🛰️ HMRSIR Dataset 🛰️</h1>
+    <h2>High-Resolution Multimodal Remote Sensing Image Registration Benchmark</h2>
+    <div class="authors">
+      <a href="https://scholar.google.ch/citations?user=XOk4Cf0AAAAJ&hl=zh-CN&oi=ao" target="_blank">Heng Yan</a><sup>a, b</sup>
+      <div style="font-size:0.95rem;color:#475569;margin-top:4px;">
+        <sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University<br/>
+        <sup>b</sup> Faculty of Geomatics, Lanzhou Jiaotong University
+      </div>
     </div>
-  </header>
+    <div class="btn-row">
+      <a class="btn btn-download" href="https://docs.google.com/forms/d/e/1FAIpQLScQX3WY0v8KaiNK59KqaTWLH9SdNDDQmsRAFtBnDM3FiHZVyw/viewform?usp=publish-editor" target="_blank">📥 Dataset Request Form</a>
+      <a class="btn" href="https://doi.org/10.1109/TGRS.2026.3760521" target="_blank">📄 IEEE TGRS 2026</a>
+      <a class="btn" href="https://doi.org/10.1109/TGRS.2024.3514305" target="_blank">📄 IEEE TGRS 2024</a>
+      <a class="btn btn-primary" href="https://github.com/vision-heng/HMRSIR_Dataset" target="_blank">💻 GitHub Repository</a>
+    </div>
+  </div>
 
-  <main id="gallery-root"></main>
+  <nav class="sticky-nav">
+    <a href="#interactive-gallery" style="border-color:#0f172a;color:#0f172a;">🖱️ Interactive Sliders:</a>
+    <a href="#opt_opt" style="border-color:#2563eb;color:#2563eb;">1. Optical–Optical</a>
+    <a href="#opt_sar" style="border-color:#0d9488;color:#0d9488;">2. Optical–SAR</a>
+    <a href="#opt_tir" style="border-color:#dc2626;color:#dc2626;">3. Optical–TIR</a>
+    <a href="#opt_lidar" style="border-color:#059669;color:#059669;">4. Optical–LiDAR</a>
+    <a href="#opt_map" style="border-color:#7c3aed;color:#7c3aed;">5. Optical–Map</a>
+    <a href="#overview" style="color:#475569;">Overview</a>
+    <a href="#citation" style="color:#475569;">Citation</a>
+  </nav>
+
+  <div class="container">
+    <section class="section-card" id="interactive-gallery">
+      <div class="section-title">🖼️ Interactive Multimodal Sample Gallery (Drag ↔ Handle)</div>
+      <div class="hint-banner">
+        🖱️ <strong>Hold &amp; drag</strong> (or click anywhere inside an image) to slide the circular <strong>↔</strong> button: drag <strong>left</strong> to reveal <em>Opt</em>, or drag <strong>right</strong> to reveal the paired modality (<em>Opt / SAR / TIR / LiDAR / Map</em>).
+      </div>
+      <div id="gallery-root"></div>
+    </section>
+
+    <section class="section-card" id="overview">
+      <div class="section-title">🌟 Benchmark Overview &amp; Specifications</div>
+      <img class="overall-img" src="./overall_web.jpg" alt="Overview of HMRSIR Benchmark Dataset" />
+      <div class="table-wrap" style="margin-top:22px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Sub-Dataset</th>
+              <th>Sensor Modalities</th>
+              <th>Study Area</th>
+              <th>Spatial Resolution</th>
+              <th>Patch Size</th>
+              <th>Train</th>
+              <th>Val</th>
+              <th>Test</th>
+              <th>Total Pairs</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Optical–Optical</td><td>Multi-temporal Aerial Optical</td><td>Christchurch, New Zealand</td><td>0.3 m (from 0.075 m)</td><td>512 × 512</td><td>5,436</td><td>704</td><td>978</td><td>7,118</td></tr>
+            <tr><td>Optical–SAR</td><td>Optical &amp; Polarimetric SAR</td><td>Port of Rotterdam, Netherlands</td><td>0.5 m</td><td>512 × 512</td><td>2,183</td><td>272</td><td>272</td><td>2,727</td></tr>
+            <tr><td>Optical–TIR</td><td>Drone RGB &amp; Thermal Infrared</td><td>Karlsruhe, Germany</td><td>Unknown</td><td>512 × 512</td><td>3,776</td><td>472</td><td>472</td><td>4,720</td></tr>
+            <tr><td>Optical–LiDAR</td><td>Orthophoto &amp; LiDAR DEM</td><td>North Rhine-Westphalia, Germany</td><td>1.0 m</td><td>512 × 512</td><td>4,299</td><td>537</td><td>537</td><td>5,373</td></tr>
+            <tr><td>Optical–Map</td><td>Aerial Optical &amp; Vector Map</td><td>Christchurch, New Zealand</td><td>0.3 m</td><td>512 × 512</td><td>4,780</td><td>597</td><td>597</td><td>5,974</td></tr>
+            <tr><td>Total (HMRSIR)</td><td>5 Cross-Modal Scenarios</td><td>4 Regions / 3 Countries</td><td>0.3 m – 1.0 m</td><td>512 × 512</td><td>20,474</td><td>2,582</td><td>2,856</td><td>25,912</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section-card" id="citation">
+      <div class="section-title">📜 Citation</div>
+      <p>If you find the <strong>HMRSIR</strong> dataset useful in your research, we kindly encourage you to cite both of our <em>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</em> papers:</p>
+      <pre>@ARTICLE{Yan2026SMCL,
+  author  = {Yan, Heng and Ma, Ailong and Zhong, Yanfei},
+  title   = {Self-Supervised Modality Correlation Learning for Multimodal Remote Sensing Image Registration},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  year    = {2026},
+  doi     = {10.1109/TGRS.2026.3760521}
+}
+
+@ARTICLE{Yan2024PSR,
+  author  = {Yan, Heng and Ma, Ailong and Zhong, Yanfei},
+  title   = {Progressive Symmetric Registration for Multimodal Remote Sensing Imagery},
+  journal = {IEEE Transactions on Geoscience and Remote Sensing},
+  volume  = {63},
+  pages   = {1--17},
+  year    = {2024},
+  doi     = {10.1109/TGRS.2024.3514305}
+}</pre>
+    </section>
+  </div>
 
   <script>
     const MODALITIES = [
       {
         key: 'opt_opt',
-        name: 'Optical–Optical',
-        detail: 'Multi-temporal Aerial (2018 & 2020) · 0.3 m · Christchurch, New Zealand',
+        name: '1. Optical–Optical',
         tag1: 'Opt',
         tag2: 'Opt',
         accent: '#2563eb',
@@ -268,8 +420,7 @@
       },
       {
         key: 'opt_sar',
-        name: 'Optical–SAR',
-        detail: 'Aerial Optical & Polarimetric SAR · 0.5 m · Port of Rotterdam, Netherlands',
+        name: '2. Optical–SAR',
         tag1: 'Opt',
         tag2: 'SAR',
         accent: '#0d9488',
@@ -277,8 +428,7 @@
       },
       {
         key: 'opt_tir',
-        name: 'Optical–TIR',
-        detail: 'Drone RGB & Thermal Infrared (TBBR) · 512×512 · Karlsruhe, Germany',
+        name: '3. Optical–TIR',
         tag1: 'Opt',
         tag2: 'TIR',
         accent: '#dc2626',
@@ -286,8 +436,7 @@
       },
       {
         key: 'opt_lidar',
-        name: 'Optical–LiDAR',
-        detail: 'Orthorectified Optical & LiDAR DEM (GeoNRW) · 1.0 m · North Rhine-Westphalia, DE',
+        name: '4. Optical–LiDAR',
         tag1: 'Opt',
         tag2: 'LiDAR',
         accent: '#059669',
@@ -295,8 +444,7 @@
       },
       {
         key: 'opt_map',
-        name: 'Optical–Map',
-        detail: 'Aerial Optical & OpenStreetMap · 0.3 m · Christchurch, New Zealand',
+        name: '5. Optical–Map',
         tag1: 'Opt',
         tag2: 'Map',
         accent: '#7c3aed',
@@ -308,43 +456,38 @@
     const root = document.getElementById('gallery-root');
 
     MODALITIES.forEach(mod => {
-      const sec = document.createElement('section');
-      sec.className = 'mod-section';
-      sec.id = mod.key;
-      sec.style.setProperty('--accent', mod.accent);
+      const block = document.createElement('div');
+      block.className = 'mod-block';
+      block.id = mod.key;
+      block.style.setProperty('--accent', mod.accent);
 
       let cardsHtml = '';
       for (let i = 1; i <= 5; i++) {
         cardsHtml += `
-          <div class="slider-card">
-            <div class="compare-box" data-pos="50">
-              <img class="img-right" src="./pairs/${mod.key}_${i}_1.jpg" alt="${mod.tag1}" loading="lazy" />
-              <span class="corner-tag tag-right">${mod.tag1}</span>
-              <div class="left-layer">
-                <img src="./pairs/${mod.key}_${i}_2.jpg" alt="${mod.tag2}" loading="lazy" />
-                <span class="corner-tag tag-left">${mod.tag2}</span>
-              </div>
-              <div class="divider"></div>
-              <div class="handle-btn">${ARROW_SVG}</div>
+          <div class="compare-box">
+            <img class="img-right" src="./pairs/${mod.key}_${i}_1.jpg" alt="${mod.tag1}" loading="lazy" />
+            <span class="corner-tag tag-right">${mod.tag1}</span>
+            <div class="left-layer">
+              <img src="./pairs/${mod.key}_${i}_2.jpg" alt="${mod.tag2}" loading="lazy" />
+              <span class="corner-tag tag-left">${mod.tag2}</span>
             </div>
+            <div class="divider"></div>
+            <div class="handle-btn">${ARROW_SVG}</div>
           </div>
         `;
       }
 
-      sec.innerHTML = `
+      block.innerHTML = `
         <div class="mod-header">
-          <div class="mod-title-group">
-            <div class="accent-bar"></div>
-            <div>
-              <div class="mod-title">${mod.name}</div>
-              <div class="mod-sub">${mod.detail}</div>
-            </div>
+          <div class="mod-title-wrap">
+            <div class="accent-pill"></div>
+            <div class="mod-name">${mod.name}</div>
           </div>
-          <div class="stat-badge">${mod.stats}</div>
+          <div class="stat-tag">${mod.stats}</div>
         </div>
         <div class="slider-grid">${cardsHtml}</div>
       `;
-      root.appendChild(sec);
+      root.appendChild(block);
     });
 
     function setSliderPos(box, clientX) {
