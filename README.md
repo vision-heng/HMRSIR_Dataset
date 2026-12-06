@@ -6,13 +6,16 @@
 
 [Heng Yan](https://scholar.google.ch/citations?user=XOk4Cf0AAAAJ&hl=zh-CN&oi=ao)<sup>a, b</sup>
 
-<sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University<br>
+<sup>a</sup> State Key Laboratory of Information Engineering in Surveying, Mapping, and Remote Sensing (LIESMARS), Wuhan University
 <sup>b</sup> Faculty of Geomatics, Lanzhou Jiaotong University
 
 <p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/"><img src="https://img.shields.io/badge/Interactive_Sliders-Project_Page-EA580C?style=flat-square" alt="Interactive Project Page"></a>
   <a href="https://doi.org/10.1109/TGRS.2026.3760521"><img src="https://img.shields.io/badge/IEEE_TGRS_2026-10.1109%2FTGRS.2026.3760521-00629B?style=flat-square&logo=ieee&logoColor=white" alt="IEEE TGRS 2026"></a>
   <a href="https://doi.org/10.1109/TGRS.2024.3514305"><img src="https://img.shields.io/badge/IEEE_TGRS_2024-10.1109%2FTGRS.2024.3514305-00629B?style=flat-square&logo=ieee&logoColor=white" alt="IEEE TGRS 2024"></a>
+  <img src="https://img.shields.io/badge/Modalities-5_Scenarios-0D9488?style=flat-square" alt="5 Modalities">
+  <img src="https://img.shields.io/badge/Aligned_Pairs-25,912-2563EB?style=flat-square" alt="25,912 Pairs">
+  <img src="https://img.shields.io/badge/Patch_Size-512×512-7C3AED?style=flat-square" alt="512x512">
+  <img src="https://img.shields.io/badge/License-Academic_Only-DC2626?style=flat-square" alt="Academic Only">
 </p>
 
 </div>
@@ -46,7 +49,7 @@
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Optical–Optical** | Multi-temporal Aerial Optical | Christchurch, New Zealand | `0.3 m` (from `0.075 m`) | `512 × 512` | 5,436 | 704 | 978 | **7,118** |
 | **Optical–SAR** | Optical & Polarimetric SAR | Port of Rotterdam, Netherlands | `0.5 m` | `512 × 512` | 2,183 | 272 | 272 | **2,727** |
-| **Optical–TIR** | Drone RGB & Thermal Infrared | Karlsruhe, Germany | `Unknown` | `512 × 512` | 3,776 | 472 | 472 | **4,720** |
+| **Optical–TIR** | Drone RGB & Thermal Infrared | Karlsruhe, Germany | Cropped `1300²` → `512²` | `512 × 512` | 3,776 | 472 | 472 | **4,720** |
 | **Optical–LiDAR** | Orthophoto & LiDAR DEM | North Rhine-Westphalia, Germany | `1.0 m` | `512 × 512` | 4,299 | 537 | 537 | **5,373** |
 | **Optical–Map** | Aerial Optical & Vector Map | Christchurch, New Zealand | `0.3 m` | `512 × 512` | 4,780 | 597 | 597 | **5,974** |
 | **Total (HMRSIR)** | **5 Cross-Modal Scenarios** | **4 Regions / 3 Countries** | **`0.3 m – 1.0 m`** | **`512 × 512`** | **20,474** | **2,582** | **2,856** | **25,912** |
@@ -63,52 +66,54 @@
 
 ## 🖼️ Multimodal Sample Gallery
 
-Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR**:
+Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR** (dragging **left** reveals *Opt*, dragging **right** reveals the paired modality):
 
+> [!TIP]
+> 🖱️ **Interactive Manual Drag-Slider**: Click **[Interactive Drag-Slider Web Gallery](https://vision-heng.github.io/HMRSIR_Dataset/)** (or click any sample image below) to manually hold and drag the circular **`↔`** button left and right with your mouse!
 
 ### 1. Optical–Optical
 <p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_1.gif" alt="Opt-Opt 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_2.gif" alt="Opt-Opt 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_3.gif" alt="Opt-Opt 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_4.gif" alt="Opt-Opt 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_5.gif" alt="Opt-Opt 5" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_1.png" alt="Opt-Opt 1" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_2.png" alt="Opt-Opt 2" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_3.png" alt="Opt-Opt 3" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_4.png" alt="Opt-Opt 4" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_5.png" alt="Opt-Opt 5" width="19%"></a>
 </p>
 
 ### 2. Optical–SAR
 <p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_1.gif" alt="Opt-SAR 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_2.gif" alt="Opt-SAR 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_3.gif" alt="Opt-SAR 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_4.gif" alt="Opt-SAR 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_5.gif" alt="Opt-SAR 5" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_1.png" alt="Opt-SAR 1" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_2.png" alt="Opt-SAR 2" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_3.png" alt="Opt-SAR 3" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_4.png" alt="Opt-SAR 4" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_5.png" alt="Opt-SAR 5" width="19%"></a>
 </p>
 
 ### 3. Optical–TIR
 <p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_1.gif" alt="Opt-TIR 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_2.gif" alt="Opt-TIR 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_3.gif" alt="Opt-TIR 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_4.gif" alt="Opt-TIR 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_5.gif" alt="Opt-TIR 5" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_1.png" alt="Opt-TIR 1" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_2.png" alt="Opt-TIR 2" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_3.png" alt="Opt-TIR 3" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_4.png" alt="Opt-TIR 4" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_5.png" alt="Opt-TIR 5" width="19%"></a>
 </p>
 
 ### 4. Optical–LiDAR
 <p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_1.gif" alt="Opt-LiDAR 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_2.gif" alt="Opt-LiDAR 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_3.gif" alt="Opt-LiDAR 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_4.gif" alt="Opt-LiDAR 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_5.gif" alt="Opt-LiDAR 5" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_1.png" alt="Opt-LiDAR 1" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_2.png" alt="Opt-LiDAR 2" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_3.png" alt="Opt-LiDAR 3" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_4.png" alt="Opt-LiDAR 4" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_5.png" alt="Opt-LiDAR 5" width="19%"></a>
 </p>
 
 ### 5. Optical–Map
 <p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_1.gif" alt="Opt-Map 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_2.gif" alt="Opt-Map 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_3.gif" alt="Opt-Map 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_4.gif" alt="Opt-Map 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_5.gif" alt="Opt-Map 5" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_1.png" alt="Opt-Map 1" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_2.png" alt="Opt-Map 2" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_3.png" alt="Opt-Map 3" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_4.png" alt="Opt-Map 4" width="19%"></a>
+  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_5.png" alt="Opt-Map 5" width="19%"></a>
 </p>
 
 ---
@@ -122,25 +127,25 @@ Representative co-registered image pairs (`512 × 512` pixels) across the five c
 HMRSIR Dataset
 │
 ├── Optical-Optical/
-│   ├── train/          # 5,436 aligned pairs
-│   ├── val/            #   704 aligned pairs
-│   └── test/           #   978 aligned pairs
+│   ├── train/          # 5,436 aligned pairs (512 × 512)
+│   ├── val/            #   704 aligned pairs (512 × 512)
+│   └── test/           #   978 aligned pairs (512 × 512)
 ├── Optical-SAR/
-│   ├── train/          # 2,183 aligned pairs
-│   ├── val/            #   272 aligned pairs
-│   └── test/           #   272 aligned pairs
+│   ├── train/          # 2,183 aligned pairs (512 × 512)
+│   ├── val/            #   272 aligned pairs (512 × 512)
+│   └── test/           #   272 aligned pairs (512 × 512)
 ├── Optical-TIR/
-│   ├── train/          # 3,776 aligned pairs
-│   ├── val/            #   472 aligned pairs
-│   └── test/           #   472 aligned pairs
+│   ├── train/          # 3,776 aligned pairs (512 × 512)
+│   ├── val/            #   472 aligned pairs (512 × 512)
+│   └── test/           #   472 aligned pairs (512 × 512)
 ├── Optical-LiDAR/
-│   ├── train/          # 4,299 aligned pairs
-│   ├── val/            #   537 aligned pairs
-│   └── test/           #   537 aligned pairs
+│   ├── train/          # 4,299 aligned pairs (512 × 512)
+│   ├── val/            #   537 aligned pairs (512 × 512)
+│   └── test/           #   537 aligned pairs (512 × 512)
 └── Optical-Map/
-    ├── train/          # 4,780 aligned pairs
-    ├── val/            #   597 aligned pairs
-    └── test/           #   597 aligned pairs
+    ├── train/          # 4,780 aligned pairs (512 × 512)
+    ├── val/            #   597 aligned pairs (512 × 512)
+    └── test/           #   597 aligned pairs (512 × 512)
 ```
 
 ---
