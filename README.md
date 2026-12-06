@@ -44,7 +44,7 @@
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Optical–Optical** | Multi-temporal Aerial Optical | Christchurch, New Zealand | `0.3 m` (from `0.075 m`) | `512 × 512` | 5,436 | 704 | 978 | **7,118** |
 | **Optical–SAR** | Optical & Polarimetric SAR | Port of Rotterdam, Netherlands | `0.5 m` | `512 × 512` | 2,183 | 272 | 272 | **2,727** |
-| **Optical–TIR** | Drone RGB & Thermal Infrared | Karlsruhe, Germany | Cropped `1300²` → `512²` | `512 × 512` | 3,776 | 472 | 472 | **4,720** |
+| **Optical–TIR** | Drone RGB & Thermal Infrared | Karlsruhe, Germany | Unknown` | `512 × 512` | 3,776 | 472 | 472 | **4,720** |
 | **Optical–LiDAR** | Orthophoto & LiDAR DEM | North Rhine-Westphalia, Germany | `1.0 m` | `512 × 512` | 4,299 | 537 | 537 | **5,373** |
 | **Optical–Map** | Aerial Optical & Vector Map | Christchurch, New Zealand | `0.3 m` | `512 × 512` | 4,780 | 597 | 597 | **5,974** |
 | **Total (HMRSIR)** | **5 Cross-Modal Scenarios** | **4 Regions / 3 Countries** | **`0.3 m – 1.0 m`** | **`512 × 512`** | **20,474** | **2,582** | **2,856** | **25,912** |
