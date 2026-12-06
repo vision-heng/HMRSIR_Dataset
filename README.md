@@ -12,10 +12,6 @@
 <p align="center">
   <a href="https://doi.org/10.1109/TGRS.2026.3760521"><img src="https://img.shields.io/badge/IEEE_TGRS_2026-10.1109%2FTGRS.2026.3760521-00629B?style=flat-square&logo=ieee&logoColor=white" alt="IEEE TGRS 2026"></a>
   <a href="https://doi.org/10.1109/TGRS.2024.3514305"><img src="https://img.shields.io/badge/IEEE_TGRS_2024-10.1109%2FTGRS.2024.3514305-00629B?style=flat-square&logo=ieee&logoColor=white" alt="IEEE TGRS 2024"></a>
-  <img src="https://img.shields.io/badge/Modalities-5_Scenarios-0D9488?style=flat-square" alt="5 Modalities">
-  <img src="https://img.shields.io/badge/Aligned_Pairs-25,912-2563EB?style=flat-square" alt="25,912 Pairs">
-  <img src="https://img.shields.io/badge/Patch_Size-512×512-7C3AED?style=flat-square" alt="512x512">
-  <img src="https://img.shields.io/badge/License-Academic_Only-DC2626?style=flat-square" alt="Academic Only">
 </p>
 
 </div>
@@ -67,9 +63,6 @@
 ## 🖼️ Multimodal Sample Gallery
 
 Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR** (dragging **left** reveals *Opt*, dragging **right** reveals the paired modality):
-
-> [!TIP]
-> 🖱️ **Interactive Manual Drag-Slider**: Click **[Interactive Drag-Slider Web Gallery](https://vision-heng.github.io/HMRSIR_Dataset/)** (or click any sample image below) to manually hold and drag the circular **`↔`** button left and right with your mouse!
 
 ### 1. Optical–Optical
 <p align="center">
