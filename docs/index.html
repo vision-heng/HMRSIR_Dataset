@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMRSIR-V2 Interactive Multimodal Comparison Gallery</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 64px;
+    }
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 28px 24px 20px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    }
+    header h1 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    header p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 780px;
+      margin: 0 auto 14px;
+    }
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-pills a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      background: #f8fafc;
+      transition: all 0.15s ease;
+    }
+    .nav-pills a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.08);
+    }
+    .back-repo {
+      background: #0f172a !important;
+      color: #ffffff !important;
+      border-color: #0f172a !important;
+    }
+    main {
+      max-width: 1440px;
+      margin: 28px auto 0;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+    .mod-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px 24px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 145px;
+    }
+    .mod-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--accent, #2563eb);
+    }
+    .mod-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .accent-bar {
+      width: 8px;
+      height: 28px;
+      border-radius: 4px;
+      background: var(--accent, #2563eb);
+    }
+    .mod-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    .mod-sub {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+    .stat-badge {
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--accent, #2563eb);
+      color: var(--accent, #2563eb);
+      background: #ffffff;
+    }
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(210px, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 1200px) {
+      .slider-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 760px) {
+      .slider-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .slider-grid { grid-template-columns: 1fr; }
+    }
+    .slider-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .compare-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #cbd5e1;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: ew-resize;
+      touch-action: pan-y;
+      background: #0f172a;
+    }
+    /* Base image (Right side -> Image 1: Optical; revealed as handle moves LEFT) */
+    .compare-box .img-right {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    /* Clipped overlay (Left side -> Image 2: Target Modality; revealed as handle moves RIGHT) */
+    .compare-box .left-layer {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+      pointer-events: none;
+    }
+    .compare-box .left-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .corner-tag {
+      position: absolute;
+      top: 8px;
+      padding: 3px 9px;
+      font-family: "Times New Roman", Times, serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 6px;
+      backdrop-filter: blur(4px);
+      pointer-events: none;
+    }
+    .tag-left { left: 8px; }
+    .tag-right { right: 8px; }
+
+    .divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 6px rgba(0, 0, 0, 0.55);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .handle-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.97);
+      border: 2.5px solid var(--accent, #2563eb);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.38);
+      transform: translate(-50%, -50%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: transform 0.12s ease;
+    }
+    .compare-box:hover .handle-btn,
+    .compare-box.dragging .handle-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+    .handle-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: #0f172a;
+    }
+    .pair-caption {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛰️ HMRSIR-V2 Interactive Multimodal Slider Gallery</h1>
+    <p>Drag the circular <strong>↔</strong> button <strong>left</strong> to reveal <em>Modality 1 (Optical)</em>, or <strong>right</strong> to reveal <em>Modality 2 (Target Modality)</em> across all 25 co-registered sample pairs (512 × 512 px).</p>
+    <div class="nav-pills">
+      <a href="#opt_opt" style="border-color:#2563eb;color:#2563eb;">Optical–Optical</a>
+      <a href="#opt_sar" style="border-color:#0d9488;color:#0d9488;">Optical–SAR</a>
+      <a href="#opt_tir" style="border-color:#dc2626;color:#dc2626;">Optical–TIR</a>
+      <a href="#opt_lidar" style="border-color:#059669;color:#059669;">Optical–LiDAR</a>
+      <a href="#opt_map" style="border-color:#7c3aed;color:#7c3aed;">Optical–Map</a>
+      <a href="https://github.com/vision-heng/HMRSIR_Dataset" class="back-repo">← Back to GitHub Repo</a>
+    </div>
+  </header>
+
+  <main id="gallery-root"></main>
+
+  <script>
+    const MODALITIES = [
+      {
+        key: 'opt_opt',
+        name: 'Optical–Optical',
+        detail: 'Multi-temporal Aerial (2018 & 2020) · 0.3 m · Christchurch, New Zealand',
+        tag1: 'Opt',
+        tag2: 'Opt',
+        accent: '#2563eb',
+        stats: 'Train: 5,436 | Val: 704 | Test: 978 | Total: 7,118 pairs'
+      },
+      {
+        key: 'opt_sar',
+        name: 'Optical–SAR',
+        detail: 'Aerial Optical & Polarimetric SAR · 0.5 m · Port of Rotterdam, Netherlands',
+        tag1: 'Opt',
+        tag2: 'SAR',
+        accent: '#0d9488',
+        stats: 'Train: 2,183 | Val: 272 | Test: 272 | Total: 2,727 pairs'
+      },
+      {
+        key: 'opt_tir',
+        name: 'Optical–TIR',
+        detail: 'Drone RGB & Thermal Infrared (TBBR) · 512×512 · Karlsruhe, Germany',
+        tag1: 'Opt',
+        tag2: 'TIR',
+        accent: '#dc2626',
+        stats: 'Train: 3,776 | Val: 472 | Test: 472 | Total: 4,720 pairs'
+      },
+      {
+        key: 'opt_lidar',
+        name: 'Optical–LiDAR',
+        detail: 'Orthorectified Optical & LiDAR DEM (GeoNRW) · 1.0 m · North Rhine-Westphalia, DE',
+        tag1: 'Opt',
+        tag2: 'LiDAR',
+        accent: '#059669',
+        stats: 'Train: 4,299 | Val: 537 | Test: 537 | Total: 5,373 pairs'
+      },
+      {
+        key: 'opt_map',
+        name: 'Optical–Map',
+        detail: 'Aerial Optical & OpenStreetMap · 0.3 m · Christchurch, New Zealand',
+        tag1: 'Opt',
+        tag2: 'Map',
+        accent: '#7c3aed',
+        stats: 'Train: 4,780 | Val: 597 | Test: 597 | Total: 5,974 pairs'
+      }
+    ];
+
+    const ARROW_SVG = `<svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5v-4h8v4l5-5-5-5v4H8V7z"/></svg>`;
+    const root = document.getElementById('gallery-root');
+
+    MODALITIES.forEach(mod => {
+      const sec = document.createElement('section');
+      sec.className = 'mod-section';
+      sec.id = mod.key;
+      sec.style.setProperty('--accent', mod.accent);
+
+      let cardsHtml = '';
+      for (let i = 1; i <= 5; i++) {
+        cardsHtml += `
+          <div class="slider-card">
+            <div class="compare-box" data-pos="50">
+              <img class="img-right" src="./pairs/${mod.key}_${i}_1.jpg" alt="${mod.tag1}" loading="lazy" />
+              <span class="corner-tag tag-right">${mod.tag1}</span>
+              <div class="left-layer">
+                <img src="./pairs/${mod.key}_${i}_2.jpg" alt="${mod.tag2}" loading="lazy" />
+                <span class="corner-tag tag-left">${mod.tag2}</span>
+              </div>
+              <div class="divider"></div>
+              <div class="handle-btn">${ARROW_SVG}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      sec.innerHTML = `
+        <div class="mod-header">
+          <div class="mod-title-group">
+            <div class="accent-bar"></div>
+            <div>
+              <div class="mod-title">${mod.name}</div>
+              <div class="mod-sub">${mod.detail}</div>
+            </div>
+          </div>
+          <div class="stat-badge">${mod.stats}</div>
+        </div>
+        <div class="slider-grid">${cardsHtml}</div>
+      `;
+      root.appendChild(sec);
+    });
+
+    function setSliderPos(box, clientX) {
+      const rect = box.getBoundingClientRect();
+      let pct = ((clientX - rect.left) / rect.width) * 100;
+      pct = Math.max(4, Math.min(96, pct));
+      box.querySelector('.left-layer').style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+      box.querySelector('.divider').style.left = `${pct}%`;
+      box.querySelector('.handle-btn').style.left = `${pct}%`;
+    }
+
+    document.querySelectorAll('.compare-box').forEach(box => {
+      let dragging = false;
+      box.addEventListener('pointerdown', e => {
+        dragging = true;
+        box.classList.add('dragging');
+        box.setPointerCapture(e.pointerId);
+        setSliderPos(box, e.clientX);
+      });
+      box.addEventListener('pointermove', e => {
+        if (!dragging) return;
+        setSliderPos(box, e.clientX);
+      });
+      const stop = () => {
+        dragging = false;
+        box.classList.remove('dragging');
+      };
+      box.addEventListener('pointerup', stop);
+      box.addEventListener('pointercancel', stop);
+    });
+  </script>
+</body>
+</html>
