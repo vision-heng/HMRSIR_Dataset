@@ -122,25 +122,25 @@ Representative co-registered image pairs (`512 × 512` pixels) across the five c
 HMRSIR Dataset
 │
 ├── Optical-Optical/
-│   ├── train/          # 5,436 aligned pairs (512 × 512)
-│   ├── val/            #   704 aligned pairs (512 × 512)
-│   └── test/           #   978 aligned pairs (512 × 512)
+│   ├── train/          # 5,436 aligned pairs
+│   ├── val/            #   704 aligned pairs
+│   └── test/           #   978 aligned pairs
 ├── Optical-SAR/
-│   ├── train/          # 2,183 aligned pairs (512 × 512)
-│   ├── val/            #   272 aligned pairs (512 × 512)
-│   └── test/           #   272 aligned pairs (512 × 512)
+│   ├── train/          # 2,183 aligned pairs
+│   ├── val/            #   272 aligned pairs
+│   └── test/           #   272 aligned pairs
 ├── Optical-TIR/
-│   ├── train/          # 3,776 aligned pairs (512 × 512)
-│   ├── val/            #   472 aligned pairs (512 × 512)
-│   └── test/           #   472 aligned pairs (512 × 512)
+│   ├── train/          # 3,776 aligned pairs
+│   ├── val/            #   472 aligned pairs
+│   └── test/           #   472 aligned pairs
 ├── Optical-LiDAR/
-│   ├── train/          # 4,299 aligned pairs (512 × 512)
-│   ├── val/            #   537 aligned pairs (512 × 512)
-│   └── test/           #   537 aligned pairs (512 × 512)
+│   ├── train/          # 4,299 aligned pairs
+│   ├── val/            #   537 aligned pairs
+│   └── test/           #   537 aligned pairs
 └── Optical-Map/
-    ├── train/          # 4,780 aligned pairs (512 × 512)
-    ├── val/            #   597 aligned pairs (512 × 512)
-    └── test/           #   597 aligned pairs (512 × 512)
+    ├── train/          # 4,780 aligned pairs
+    ├── val/            #   597 aligned pairs
+    └── test/           #   597 aligned pairs
 ```
 
 ---
