@@ -60,9 +60,9 @@
 
 ---
 
-## 🖼️ Multimodal Sample Gallery
+## 🖼️ Multimodal Sample Gallery **[Interactive Drag-Slider Web Gallery](https://vision-heng.github.io/HMRSIR_Dataset/)**
 
-Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR** (dragging **left** reveals *Opt*, dragging **right** reveals the paired modality):
+Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR**:
 
 ### 1. Optical–Optical
 <p align="center">
