@@ -45,7 +45,7 @@
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | **Optical–Optical** | Multi-temporal Aerial Optical | Christchurch, New Zealand | `0.3 m` (from `0.075 m`) | `512 × 512` | 5,436 | 704 | 978 | **7,118** |
 | **Optical–SAR** | Optical & Polarimetric SAR | Port of Rotterdam, Netherlands | `0.5 m` | `512 × 512` | 2,183 | 272 | 272 | **2,727** |
-| **Optical–TIR** | Drone RGB & Thermal Infrared | Karlsruhe, Germany | Cropped `1300²` → `512²` | `512 × 512` | 3,776 | 472 | 472 | **4,720** |
+| **Optical–TIR** | Drone RGB & Thermal Infrared | Karlsruhe, Germany | Unknown | `512 × 512` | 3,776 | 472 | 472 | **4,720** |
 | **Optical–LiDAR** | Orthophoto & LiDAR DEM | North Rhine-Westphalia, Germany | `1.0 m` | `512 × 512` | 4,299 | 537 | 537 | **5,373** |
 | **Optical–Map** | Aerial Optical & Vector Map | Christchurch, New Zealand | `0.3 m` | `512 × 512` | 4,780 | 597 | 597 | **5,974** |
 | **Total (HMRSIR)** | **5 Cross-Modal Scenarios** | **4 Regions / 3 Countries** | **`0.3 m – 1.0 m`** | **`512 × 512`** | **20,474** | **2,582** | **2,856** | **25,912** |
@@ -60,56 +60,10 @@
 
 ---
 
-## 🖼️ Multimodal Sample Gallery **[Interactive Drag-Slider Web Gallery](https://vision-heng.github.io/HMRSIR_Dataset/)**
+## 🖼️ Multimodal Sample Gallery 
 
-Representative co-registered image pairs (`512 × 512` pixels) across the five cross-modal scenarios in **HMRSIR**:
+**[Interactive Drag-Slider Web Gallery](https://vision-heng.github.io/HMRSIR_Dataset/)**
 
-### 1. Optical–Optical
-<p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_1.png" alt="Opt-Opt 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_2.png" alt="Opt-Opt 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_3.png" alt="Opt-Opt 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_4.png" alt="Opt-Opt 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_opt"><img src="./figure/sliders/opt_opt_5.png" alt="Opt-Opt 5" width="19%"></a>
-</p>
-
-### 2. Optical–SAR
-<p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_1.png" alt="Opt-SAR 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_2.png" alt="Opt-SAR 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_3.png" alt="Opt-SAR 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_4.png" alt="Opt-SAR 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_sar"><img src="./figure/sliders/opt_sar_5.png" alt="Opt-SAR 5" width="19%"></a>
-</p>
-
-### 3. Optical–TIR
-<p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_1.png" alt="Opt-TIR 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_2.png" alt="Opt-TIR 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_3.png" alt="Opt-TIR 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_4.png" alt="Opt-TIR 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_tir"><img src="./figure/sliders/opt_tir_5.png" alt="Opt-TIR 5" width="19%"></a>
-</p>
-
-### 4. Optical–LiDAR
-<p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_1.png" alt="Opt-LiDAR 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_2.png" alt="Opt-LiDAR 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_3.png" alt="Opt-LiDAR 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_4.png" alt="Opt-LiDAR 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_lidar"><img src="./figure/sliders/opt_lidar_5.png" alt="Opt-LiDAR 5" width="19%"></a>
-</p>
-
-### 5. Optical–Map
-<p align="center">
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_1.png" alt="Opt-Map 1" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_2.png" alt="Opt-Map 2" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_3.png" alt="Opt-Map 3" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_4.png" alt="Opt-Map 4" width="19%"></a>
-  <a href="https://vision-heng.github.io/HMRSIR_Dataset/#opt_map"><img src="./figure/sliders/opt_map_5.png" alt="Opt-Map 5" width="19%"></a>
-</p>
-
----
 
 ## 📥 Data Download
 
