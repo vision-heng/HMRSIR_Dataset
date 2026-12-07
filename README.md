@@ -104,7 +104,7 @@ HMRSIR Dataset
 
 ```bibtex
 @ARTICLE{Yan2026SMCL,
-  author  = {Yan, Heng and Ma, Ailong and Zhong, Yanfei},
+  author  = {Yan, Heng and Ma, Ailong and Shu, Hong and Wan, Yuting and Zhong, Yanfei},
   title   = {Self-Supervised Modality Correlation Learning for Multimodal Remote Sensing Image Registration},
   journal = {IEEE Transactions on Geoscience and Remote Sensing},
   year    = {2026},
